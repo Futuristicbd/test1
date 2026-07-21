@@ -110,6 +110,29 @@ export const OUTPUT_CHANNELS = [
   { slug: null, label: 'Email', initials: '@', bg: '#0F2A43' },
 ];
 
+// Expected end-state numbers per mode, used by the Control Tower dashboard as
+// "projected" values until a real run of that mode completes.
+export const BASELINES = {
+  manual: {
+    simHours: 480, // 20 days incl. 3-day recall/rework loop
+    approvalWaitH: 120,
+    touchpoints: 0,
+    stepsAutomated: 0,
+    costSaved: 0,
+    conflict: 'Found AFTER dispatch — recall + 3-day rework',
+    held: 0,
+  },
+  agent: {
+    simHours: 6,
+    approvalWaitH: 1.5,
+    touchpoints: 26,
+    stepsAutomated: 6,
+    costSaved: 18400,
+    conflict: 'Prevented pre-dispatch — Chattogram-2 auto-held',
+    held: 3,
+  },
+};
+
 export function fmtSim(mode, simHours) {
   if (mode === 'manual') {
     const day = Math.floor(simHours / 24) + 1;

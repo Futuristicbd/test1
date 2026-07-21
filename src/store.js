@@ -33,7 +33,12 @@ const initialRun = (mode) => ({
 export const useSim = create((set, get) => ({
   mode: 'agent',
   speed: 1,
+  view: 'sim',
+  // last completed run per mode — survives mode switches and resets
+  results: { manual: null, agent: null },
   ...initialRun('agent'),
+
+  setView: (view) => set({ view }),
 
   setMode: (mode) => {
     stopTimer();
@@ -166,7 +171,20 @@ function advancePhase(set, get) {
   const next = s.phaseIndex + 1;
   if (next >= s.script.length) {
     stopTimer();
-    set({ finished: true, running: false, n8nActive: -1 });
+    set((st) => ({
+      finished: true,
+      running: false,
+      n8nActive: -1,
+      results: {
+        ...st.results,
+        [st.mode]: {
+          simHours: st.simHours,
+          kpi: { ...st.kpi },
+          distributors: st.distributors.map((d) => ({ ...d })),
+          completedAt: Date.now(),
+        },
+      },
+    }));
     return;
   }
   set({ phaseIndex: next, phaseProgress: 0, markCursor: 0 });

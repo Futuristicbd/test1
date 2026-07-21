@@ -1,12 +1,12 @@
 import React from 'react';
-import { Play, Pause, RotateCcw, Bot, User } from 'lucide-react';
+import { Play, Pause, RotateCcw, Bot, User, LayoutDashboard, Workflow } from 'lucide-react';
 import { useSim } from '../store.js';
 import BrandLogo from './BrandLogo.jsx';
 
 const SPEEDS = [1, 2, 4];
 
 export default function Header() {
-  const { mode, setMode, running, run, pause, reset, speed, setSpeed, finished } =
+  const { mode, setMode, running, run, pause, reset, speed, setSpeed, finished, view, setView } =
     useSim();
 
   return (
@@ -21,6 +21,26 @@ export default function Header() {
             CP Launch Simulation · n8n-Powered Automation Backbone
           </p>
         </div>
+      </div>
+
+      {/* View toggle */}
+      <div className="flex rounded-xl bg-white/10 p-1 text-xs font-semibold select-none">
+        <button
+          onClick={() => setView('sim')}
+          className={`flex items-center gap-1.5 px-3 py-2 rounded-lg transition-colors ${
+            view === 'sim' ? 'bg-teal-400 text-slate-900 shadow' : 'text-slate-300 hover:text-white'
+          }`}
+        >
+          <Workflow size={14} /> Simulation
+        </button>
+        <button
+          onClick={() => setView('dashboard')}
+          className={`flex items-center gap-1.5 px-3 py-2 rounded-lg transition-colors ${
+            view === 'dashboard' ? 'bg-teal-400 text-slate-900 shadow' : 'text-slate-300 hover:text-white'
+          }`}
+        >
+          <LayoutDashboard size={14} /> Control Tower
+        </button>
       </div>
 
       {/* Mode toggle */}

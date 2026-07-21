@@ -9,11 +9,26 @@ import KpiFooter from './components/KpiFooter.jsx';
 import ApprovalModal from './components/ApprovalModal.jsx';
 import Toasts from './components/Toasts.jsx';
 import BrandLogo from './components/BrandLogo.jsx';
+import ControlTower from './components/ControlTower.jsx';
 import { INPUT_SYSTEMS, OUTPUT_CHANNELS } from './data.js';
 import { useSim } from './store.js';
 
 export default function App() {
   const mode = useSim((s) => s.mode);
+  const view = useSim((s) => s.view);
+
+  if (view === 'dashboard') {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-1 p-4 lg:p-5 max-w-[1600px] w-full mx-auto">
+          <ControlTower />
+        </main>
+        <ApprovalModal />
+        <Toasts />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col">
